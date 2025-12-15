@@ -50,7 +50,6 @@ export default function Board() {
     ctx.stroke();
   };
   const stopDrawing = () => {
-    ctxRef.current.closePath();
     setIsDrawing(false);
   };
   const undo = () => {
