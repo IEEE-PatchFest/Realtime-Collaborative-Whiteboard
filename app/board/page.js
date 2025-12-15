@@ -8,8 +8,8 @@ export default function Board() {
   const [isdrawing, setisdrawing] = useState(false);
   useEffect(() => {
     const canvas = canvasRef.current;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight - 100;
+    canvas.width = window.innerWidth*0.75
+    canvas.height = window.innerHeight*0.75
     const ctx = canvas.getContext("2d");
     ctx.strokeStyle = "black";
     ctx.lineWidth = 3;
@@ -44,16 +44,24 @@ export default function Board() {
   };
 
   const stopDrawing=() => {
-    ctxRef.current.closePath();
     setisdrawing(false);
   };
 
   return (
     <>
       <Toolbar />
+      <div
+        style={{
+          background: "#ccc",
+          minHeight: "calc(100vh - 1000px)",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      ></div>
       <canvas
         ref={canvasRef}
-        style={{ display: "block", border: "1px solid #ccc" }}
+        style={{background: "white",border: "2px solid #999",width: "75vw",height: "75vh",maxWidth: "100%",maxHeight: "100%"}}
         onMouseDown={startDrawing}  
         onMouseMove={draw}      
         onMouseUp={stopDrawing}
