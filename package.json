@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "socket": "node -e \"require('http').get('http://localhost:3000/api/socket', () => console.log('Socket server started'))\""
   },
   "dependencies": {
     "next": "16.0.8",

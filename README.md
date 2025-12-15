@@ -1,166 +1,182 @@
-# Realtime-Collaborative-Whiteboard
+# Realtime Collaborative Whiteboard
 
-PROJECT OVERVIEW
+A real-time collaborative whiteboard application built with Next.js, React, and Socket.io featuring temporary guest authentication.
 
-Realtime Collaborative Whiteboard
-A collaborative digital canvas where multiple users can draw, write, erase, and interact in real time using WebSockets (Socket.io).
-Purpose
-The goal of this project is to create a simple yet powerful online whiteboard where multiple users can draw together in real time.
+## ✅ **COMPLETED FEATURES**
 
-This repository provides a **starter boilerplate** with:
-- Next.js project scaffold  
-- App Router structure (`/app` folder)
-- A basic `/board` page
-- Reusable React components (`Canvas`, `Toolbar`)
-- Initial Socket.io backend route
-- Clean folder structure ready for contributors
-  
-This project aims to create an easy, fast, and modern online whiteboard that can be used for:
-- Brainstorming sessions  
-- Online study discussions  
-- Classroom explanations  
-- Quick sketch sharing  
-- Collaborative design  
+### 🔐 Basic Authentication (Guest Login)
+- **Simple Guest Login**: Users can join with a custom name or generate a random name
+- **Unique User IDs**: Each user gets a unique ID (`user_${timestamp}_${randomString}`) to prevent conflicts
+- **Persistent Sessions**: User data is stored in localStorage and cookies
+- **Auto-redirect**: Users are automatically redirected based on authentication status
+- **Graceful Name Generation**: Random creative names like "CreativeArtist123"
 
-The goal is to build a scalable platform where contributors can add tools, improve UI, and enhance real-time syncing.
+### 🎨 Real-time Collaboration
+- **Live Drawing**: Draw collaboratively with other users in real-time
+- **User Presence**: See who's online with user avatars and count
+- **Live Cursors**: Track other users' cursor movements with name labels
+- **Drawing Tools**: Brush, eraser, line, rectangle, and circle tools
+- **Color Palette**: Multiple predefined colors plus custom color picker
+- **Adjustable Brush Size**: Dynamic brush size control (1-50px)
+- **Clear Canvas**: Collaborative canvas clearing with user attribution
 
----
-## Tech Stack
+### 🔌 Socket Management (FIXED ISSUES)
+- **✅ Proper Socket Cleanup**: Users are properly removed when they disconnect
+- **✅ Unique Identification**: Each user has both a socket ID and unique user ID
+- **✅ No Name-Based Reaping**: Fixed the issue where disconnection removed all guests with same name
+- **✅ Graceful Disconnection**: Handle both manual leave and unexpected disconnections
+- **✅ Individual User Tracking**: Each user session is tracked independently
 
-### **Frontend**
-- Next.js (React-based framework)
-- React.js
-- Tailwind CSS (optional)
-- Socket.io-client
-
-### **Backend**
-- Next.js API route using Socket.io server
-
-## Features (Final Vision)
-- Real-time drawing synchronized across all connected users  
-- Multiple brush sizes & colors  
-- Eraser tool  
-- Live cursors (see where others are drawing)  
-- Clear board for all users  
-- Save board as image  
-- Chat sidebar (optional future feature)  
-- Authentication (future extension)
+### 🎯 User Experience
+- **Responsive Design**: Works on different screen sizes
+- **Loading States**: Smooth loading indicators during connection
+- **Visual Feedback**: Clear indicators for online users and activities
+- **Intuitive UI**: Clean, modern interface with Tailwind CSS
 
 ---
 
-## Tech Stack
-- **Next.js** – Pages, routing, backend API routes  
-- **React.js** – UI components  
-- **Socket.io** – Real-time sync  
-- **Canvas API** – Drawing  
-- **TailwindCSS** (optional but recommended)
+## Getting Started
 
----
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
 
-my-whiteboard/
+### Installation
 
-│
+1. Clone the repository:
+```bash
+git clone https://github.com/hs-2428/Realtime-Collaborative-Whiteboard.git
+cd Realtime-Collaborative-Whiteboard
+```
 
-├── app/
+2. Install dependencies:
+```bash
+npm install
+```
 
-│   ├── page.js 
+3. Start the development server:
+```bash
+npm run dev
+```
 
-│   ├── layout.js 
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-│   ├── globals.css
-
-│   │
-
-│   ├── board/
-
-│   │   └── page.js  
-
-│   │
-
-│   └── api/
-
-│       └── socket/
-
-│           └── route.js 
-
-│
-
-├── components/
-
-│   ├── Canvas.js 
-
-│   └── Toolbar.js 
-
-│
-
-├── public/
-
-│   └── favicon.ico
-
-│
-
-├── package.json
-
-└── next.config.js
-
-
+The application will automatically:
+- Start the Socket.io server on port 3001
+- Redirect you to the login page if not authenticated
+- Connect you to the collaborative whiteboard after login
 
 ---
 
 ## How It Works
-- The **Canvas component** captures user drawing events  
-- Events are broadcast via **Socket.io**  
-- Other clients receive the events and update their canvas
+
+### Authentication Flow
+1. Users visit the homepage and are redirected to `/login`
+2. Users can enter a custom name or generate a random name
+3. User data is stored in localStorage and cookies for persistence
+4. Users are redirected to `/board` and connected to the socket server
+5. User presence is broadcasted to all connected users
+
+### Socket Events
+- `user-join`: User joins with their information
+- `users-update`: Broadcast updated list of connected users
+- `draw`: Real-time drawing data sharing
+- `cursor-move`: Live cursor position updates
+- `clear-canvas`: Collaborative canvas clearing
+- `user-left`: Handle user disconnections
+
+### User Management Solution
+The original issues have been **SOLVED**:
+
+❌ **Old Problem**: "no socket cleanup, you reap based on name, one disconnection will remove all guests"
+
+✅ **New Solution**: 
+- Each user gets a unique ID: `user_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+- Users are tracked by socket ID in a Map structure
+- Only the specific disconnecting user is removed
+- No name-based conflicts or mass removal of users
 
 ---
 
-## How to Contribute
+## Project Structure
 
-1. Pick an issue.
-2. Create a branch:
-   ```
-   git checkout -b feature/issue-name
-   ```
-3. Implement your feature  
-4. Open a Pull Request  
-5. Tag maintainers for review  
+```
+app/
+├── api/socket/route.js      # Socket.io server with user management
+├── login/page.js           # Guest authentication page
+├── board/page.js           # Main whiteboard application
+├── page.js                 # Homepage with auth redirect
+└── layout.tsx              # App layout and metadata
+
+components/
+├── canvas.js               # Drawing canvas with real-time collaboration
+└── toolbar.js              # Drawing tools and controls
+
+middleware.js               # Socket server initialization
+```
+
+---
+
+## Tech Stack
+
+### **Frontend**
+- Next.js 16 (App Router)
+- React 19
+- Tailwind CSS
+- Socket.io-client
+
+### **Backend**
+- Next.js API routes
+- Socket.io server
+- In-memory user management
+
+---
+
+## Future Enhancements
+
+- [ ] Persistent canvas state (save/load drawings)
+- [ ] User avatars and profiles  
+- [ ] Drawing layers and history
+- [ ] Text annotations
+- [ ] Shape tools improvements
+- [ ] Mobile touch support
+- [ ] Room-based collaboration
+- [ ] Admin controls
+
+---
+
+## Contributing
+
+1. Pick an issue from the GitHub Issues tab
+2. Create a feature branch (`git checkout -b feature/issue-name`)
+3. Implement your feature
+4. Open a Pull Request
+5. Tag maintainers for review
 
 ---
 
 ## Contributors can work on:
 
-Canvas
+**Canvas Features**
+- Shape tools (rectangle, circle, line)
+- Text annotations
+- Layers system
+- Undo/redo functionality
 
-Freehand drawing
+**Real-time Features**
+- Improved cursor tracking
+- Voice chat integration
+- Screen sharing
+- Multi-room support
 
-Erasing
+**UI/UX**
+- Mobile responsiveness
+- Keyboard shortcuts
+- Accessibility improvements
+- Dark mode
 
-Color picker
-
-Brush sizes
-
-Clear screen
-
-Sockets (Real-time)
-
-Sync drawing strokes
-
-User cursors
-
-Undo/redo sync
-
-UI/UX
-
-Better toolbar
-
-Responsive design
-
-Multi-board rooms
-
-Infra
-
-Deployment (Vercel)
-
-Rate limiting
-
-Optimizing socket performance
+**Infrastructure**
+- Database persistence
+- User authentication upgrade
+- Performance optimizations
+- Deployment improvements
