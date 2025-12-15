@@ -1,12 +1,9 @@
-import Toolbar from "../../components/toolbar";
-
-
+import Canvas from "../../components/canvas";
 
 export default function Board() {
   return (
-    <>
-      <Toolbar />
-      <h1>Whiteboard Coming Soon...</h1>
-    </>
+    <div className="h-screen w-screen flex flex-col overflow-hidden">
+      <Canvas />
+    </div>
   );
 }

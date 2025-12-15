@@ -1,7 +1,9 @@
-export default function Home() {
+import Canvas from "../../components/canvas";
+
+export default function Board() {
   return (
-    <main>
-      <h1>Hello from Next.js + React!</h1>
-    </main>
+    <div className="h-screen w-screen flex flex-col overflow-hidden">
+      <Canvas />
+    </div>
   );
 }
