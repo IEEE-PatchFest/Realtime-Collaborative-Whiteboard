@@ -7,7 +7,7 @@ export default function Toolbar() {
 "use client";
 import React from "react";
 
-export default function Toolbar({ brushSize = 2, onBrushSizeChange = () => {} }) {
+export default function Toolbar({ brushSize = 2, onBrushSizeChange = () => {}, brushColor = "#000000", onBrushColorChange = () => {} }) {
   return (
     <div style={{ padding: 10, background: "#eee", display: "flex", gap: 8, alignItems: "center" }}>
       <label style={{ fontSize: 14 }}>Brush:</label>
@@ -19,6 +19,9 @@ export default function Toolbar({ brushSize = 2, onBrushSizeChange = () => {} })
         <option value={8}>8</option>
         <option value={10}>10</option>
       </select>
+
+      <label style={{ fontSize: 14 }}>Color:</label>
+      <input type="color" value={brushColor} onChange={(e) => onBrushColorChange(e.target.value)} />
     </div>
   );
 }
