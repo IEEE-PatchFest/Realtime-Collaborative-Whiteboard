@@ -1,6 +1,7 @@
+"use client";
 import React, { useEffect, useRef } from "react";
 
-export default function Canvas() {
+export default function Canvas({ brushSize = 2 }) {
   const canvasRef = useRef(null);
   const isDrawingRef = useRef(false);
   const lastPosRef = useRef({ x: 0, y: 0 });
@@ -15,7 +16,7 @@ export default function Canvas() {
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       ctx.strokeStyle = "#000"; // basic black brush
-      ctx.lineWidth = 2;
+      ctx.lineWidth = brushSize;
     }
 
     function resize() {
@@ -43,6 +44,14 @@ export default function Canvas() {
       window.removeEventListener("resize", resize);
     };
   }, []);
+
+  // update brush size when prop changes
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    ctx.lineWidth = brushSize;
+  }, [brushSize]);
 
   const getPointerPos = (e) => {
     const canvas = canvasRef.current;
